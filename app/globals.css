@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Short desktop viewports (e.g. 1280×720, 1366×768 minus browser chrome):
+   tighten vertical rhythm so the page still fits within 100dvh. */
+@custom-variant short (@media (min-width: 1024px) and (max-height: 820px));
+/* Laptop windows ~1366×657 / iPad landscape ~1024×700: one more notch tighter. */
+@custom-variant compact (@media (min-width: 1024px) and (max-height: 720px));
+/* Extremely short desktop windows: allow scrolling rather than clipping. */
+@custom-variant cramped (@media (min-width: 1024px) and (max-height: 640px));
+
+/* ──────────────────────────────────────────────────────────────
+   Sunbo design tokens — Tailwind CSS v4 @theme (no tailwind.config.js)
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-canvas: #060607;
+  --color-surface: #0d0d10;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --color-ink: #f4f4f5;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-tertiary: #71717a;
+  --color-ink-muted: #52525b;
+
+  /* Action */
+  --color-cta: #f4f4f5;
+  --color-cta-hover: #ffffff;
+  --color-cta-ink: #060607;
+
+  /* Status accent — reserved for the 6px status dot ONLY */
+  --color-status: #10b981;
+
+  /* Typography (variables injected by next/font in app/layout.tsx) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --tracking-display: -0.03em;
+  --tracking-label: 0.14em;
+  --tracking-wordmark: 0.22em;
+
+  /* Motion */
+  --ease-quiet: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(244, 244, 245, 0.9);
+    color: var(--color-canvas);
+  }
+
+  :focus-visible {
+    outline: 1px solid rgba(244, 244, 245, 0.7);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Technical micro-label — mono, uppercase, tracked */
+  .micro-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  /* Micro-grain — inline SVG noise, rendered locally (no network request) */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.018;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Modal entrance */
+  .modal-fade {
+    animation: modal-fade 180ms var(--ease-quiet) both;
+  }
+  .modal-rise {
+    animation: modal-rise 220ms var(--ease-quiet) both;
+  }
+}
+
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-fade,
+  .modal-rise {
+    animation: none;
+  }
+}
